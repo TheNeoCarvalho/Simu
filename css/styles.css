@@ -1,0 +1,80 @@
+body {
+      font-family: Arial, sans-serif;
+      background: #dff1f8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #container {
+      display: flex;
+      margin-top: 20px;
+      align-items: flex-start;
+    }
+
+    #container-simulator {
+      background-color: #d3f3ff;
+      width: 500px;
+      height: 500px;
+    }
+
+    #simulacao {
+      border: 2px solid #333;
+      background: #fbeee3;
+      transition: width 0.3s, height 0.3s;
+    }
+
+    #painel {
+      margin-left: 20px;
+      padding: 10px;
+      background: #d9dfd8;
+      border-radius: 10px;
+      width: 220px;
+    }
+
+    .controle {
+      margin: 10px 0;
+    }
+
+    .controle label {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    input[type=range] {
+      width: 180px;
+    }
+
+    #resultados {
+      margin-top: 15px;
+      background: #cdd0c5;
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    #botoes {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    button {
+      width: 250px;
+      height: 60px;
+      font-size: 22px;
+      font-weight: 700;
+      margin: 5px;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 8px;
+      background: #4464ad;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #2d4170;
+    }

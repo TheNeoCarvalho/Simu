@@ -1,99 +1,15 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <title>Simulação de Gás</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #dff1f8;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    #container {
-      display: flex;
-      margin-top: 20px;
-    }
-
-    #simulacao {
-      border: 2px solid #333;
-      background: #fbeee3;
-    }
-
-    #painel {
-      margin-left: 20px;
-      padding: 10px;
-      background: #d9dfd8;
-      border-radius: 10px;
-    }
-
-    .controle {
-      margin: 10px 0;
-    }
-
-    .controle label {
-      display: block;
-      font-size: 14px;
-      margin-bottom: 5px;
-    }
-
-    input[type=range] {
-      width: 150px;
-    }
-
-    #botoes {
-      margin-top: 20px;
-    }
-
-    button {
-      margin: 5px;
-      padding: 8px 12px;
-      border: none;
-      border-radius: 8px;
-      background: #4464ad;
-      color: white;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background: #2d4170;
-    }
-  </style>
-</head>
-<body>
-  <h2>Simulação de Partículas em um Gás</h2>
-  
-  <div id="container">
-    <canvas id="simulacao" width="400" height="400"></canvas>
-
-    <div id="painel">
-      <div class="controle">
-        <label for="pressao">Pressão (P): <span id="valorP">35</span> N/m²</label>
-        <input type="range" id="pressao" min="1" max="1000" value="35">
-      </div>
-      <div class="controle">
-        <label for="lado">Lado (L): <span id="valorL">333</span> nm</label>
-        <input type="range" id="lado" min="100" max="333" value="333">
-      </div>
-      <p><b>Observação:</b> A velocidade aumenta com P e diminui com L.</p>
-    </div>
-  </div>
-
-  <div id="botoes">
-    <button onclick="iniciar()">Iniciar</button>
-    <button onclick="reiniciar()">Reiniciar</button>
-  </div>
-
-  <script>
     const canvas = document.getElementById("simulacao");
     const ctx = canvas.getContext("2d");
 
     let particulas = [];
     let rodando = false;
-    let pressao = document.getElementById("pressao").value;
-    let lado = document.getElementById("lado").value;
+
+    let T = document.getElementById("temperatura").value;
+    let L = document.getElementById("lado").value;
+    let N = 300;
+    let m = 85;
+
+    const tamanhoCanvasBase = 800;
 
     class Particula {
       constructor(x, y, vx, vy, cor) {
@@ -102,7 +18,7 @@
         this.vx = vx;
         this.vy = vy;
         this.cor = cor;
-        this.raio = 5;
+        this.raio = 4;
       }
 
       mover() {
@@ -122,7 +38,7 @@
     }
 
     function gerarCor() {
-      const cores = ["#ff4c4c","#ff9933","#ffcc00","#99cc00","#33cc33"];
+      const cores = ["#ff4c4c", "#ff9933", "#ffcc00", "#99cc00", "#33cc33"];
       return cores[Math.floor(Math.random() * cores.length)];
     }
 
@@ -132,7 +48,7 @@
         let x = Math.random() * canvas.width;
         let y = Math.random() * canvas.height;
         let cor = gerarCor();
-        particulas.push(new Particula(x, y, (Math.random()-0.5)*2, (Math.random()-0.5)*2, cor));
+        particulas.push(new Particula(x, y, (Math.random() - 0.5), (Math.random() - 0.5), cor));
       }
     }
 
@@ -173,10 +89,15 @@
 }
 
     function atualizarVelocidade() {
-      let fator = (pressao / lado) * 10; 
+      let fator = (T / L) * 0.05;
       particulas.forEach(p => {
-        p.vx = (Math.random() - 0.5) * fator;
-        p.vy = (Math.random() - 0.5) * fator;
+        p.vx += (Math.random() - 0.5) * fator;
+        p.vy += (Math.random() - 0.5) * fator;
+
+        if (p.vx > 3) p.vx = 3;
+        if (p.vx < -3) p.vx = -3;
+        if (p.vy > 3) p.vy = 3;
+        if (p.vy < -3) p.vy = -3;
       });
     }
 
@@ -204,11 +125,11 @@
 
     function reiniciar() {
       rodando = false;
-      criarParticulas(150);
+      criarParticulas(N);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
     }
 
-    criarParticulas(150);
-  </script>
-</body>
-</html>
+    document.getElementById("temperatura").addEventListener("input", atualizarParametros);
+    document.getElementById("lado").addEventListener("input", atualizarParametros);
+
+    criarParticulas(N);
